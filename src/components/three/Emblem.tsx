@@ -15,8 +15,8 @@ export default function Emblem() {
   return (
     <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 4], fov: 45 }} frameloop={reduce ? "demand" : "always"}>
       <ambientLight intensity={0.6} />
-      <pointLight position={[3, 3, 3]} intensity={40} color="#ff2a3c" />
-      <pointLight position={[-3, -2, 2]} intensity={25} color="#00e5ff" />
+      <pointLight position={[3, 3, 3]} intensity={40} color="#7c5cff" />
+      <pointLight position={[-3, -2, 2]} intensity={25} color="#27d3ff" />
       <Suspense fallback={null}>
         <Float speed={reduce ? 0 : 1.2} rotationIntensity={reduce ? 0 : 0.6} floatIntensity={reduce ? 0 : 0.8}>
           <Model />

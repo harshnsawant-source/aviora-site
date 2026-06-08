@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Orbitron, JetBrains_Mono, Rajdhani } from "next/font/google";
+import { IntroOverlay } from "@/components/IntroOverlay";
 import "./globals.css";
 
 const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-display", weight: ["500", "700", "900"] });
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${orbitron.variable} ${mono.variable} ${rajdhani.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen"><IntroOverlay />{children}</body>
     </html>
   );
 }
