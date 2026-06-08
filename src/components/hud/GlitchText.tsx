@@ -9,11 +9,15 @@ export function GlitchText({
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-15%" });
-  const [display, setDisplay] = useState(reduce ? text : scramble(text, 0));
+  // Render the real text on the server + first client render (deterministic, so hydration
+  // matches). Only start the random scramble after mount, client-side.
+  const [display, setDisplay] = useState(text);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (reduce) { setDisplay(text); return; }
-    if (!inView) return;
+    if (!mounted || reduce || !inView) return;
+    setDisplay(scramble(text, 0));
     let frame = 0;
     const total = 28;
     const id = setInterval(() => {
@@ -22,7 +26,7 @@ export function GlitchText({
       if (frame >= total) { setDisplay(text); clearInterval(id); }
     }, 28);
     return () => clearInterval(id);
-  }, [inView, reduce, text]);
+  }, [mounted, inView, reduce, text]);
 
   return (
     <Tag ref={ref as never} className={`relative inline-block ${className}`} data-text={text}>
