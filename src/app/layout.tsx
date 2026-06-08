@@ -8,8 +8,8 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weigh
 const rajdhani = Rajdhani({ subsets: ["latin"], variable: "--font-body", weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "AIVORA — We build what's next",
-  description: "Aivora is an AI product studio: SaaS, RAG, automation, web design and upkeep.",
+  title: "AVIORA — We build what's next",
+  description: "Aviora is an AI product studio: SaaS, RAG, automation, web design and upkeep.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

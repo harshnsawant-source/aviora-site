@@ -2,9 +2,9 @@ export const NAV = ["Home", "Services", "Work", "Process", "Contact"] as const;
 
 export const HERO = {
   tagline: "AI PRODUCT STUDIO",
-  title: "AIVORA",
+  title: "AVIORA",
   sub: "WE BUILD WHAT'S NEXT",
-  desc: "SaaS, RAG & automation, web design and upkeep — engineered, shipped, and maintained by Aivora.",
+  desc: "SaaS, RAG & automation, web design and upkeep — engineered, shipped, and maintained by Aviora.",
   primary: "Initialize",
   secondary: "Our Services",
 };
@@ -51,4 +51,4 @@ export const CONTACT = {
   email: "harshnsawant@gmail.com",
 };
 
-export const FOOTER = { founders: "Two founders · Aivora", status: "SYS//ONLINE · UPTIME 99.9%" };
+export const FOOTER = { founders: "Two founders · Aviora", status: "SYS//ONLINE · UPTIME 99.9%" };

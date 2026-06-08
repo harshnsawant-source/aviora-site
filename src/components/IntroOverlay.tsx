@@ -36,7 +36,7 @@ export function IntroOverlay() {
       className={`fixed inset-0 z-[100] grid place-items-center bg-[#05060f] transition-opacity duration-700 ${fading ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
       <video ref={videoRef} src="/landing.mp4" poster="/landing-poster.jpg"
-        autoPlay muted playsInline onEnded={finish}
+        autoPlay muted playsInline aria-hidden onEnded={finish}
         className="h-full w-full object-cover" />
       <button onClick={finish}
         className="absolute bottom-6 right-6 z-10 border border-[var(--color-ink)]/30 bg-black/30 px-4 py-2 font-mono text-xs tracking-[2px] text-[var(--color-ink)]/80 backdrop-blur-sm transition-colors hover:text-[var(--color-ink)]">
