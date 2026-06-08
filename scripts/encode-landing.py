@@ -10,12 +10,12 @@ print("frames:", len(frames))
 os.makedirs("public", exist_ok=True)
 w = imageio.get_writer("public/landing.mp4", fps=30, codec="libx264",
                        macro_block_size=16,
-                       output_params=["-crf", "30", "-pix_fmt", "yuv420p",
+                       output_params=["-crf", "18", "-pix_fmt", "yuv420p",
                                       "-preset", "slow", "-movflags", "+faststart"])
 for f in frames:
     w.append_data(imageio.imread(f))
 w.close()
 print("wrote public/landing.mp4")
 
-imageio.imwrite("public/landing-poster.jpg", imageio.imread(frames[-1]))
+imageio.imwrite("public/landing-poster.jpg", imageio.imread(frames[-1]), quality=95)
 print("wrote public/landing-poster.jpg")
