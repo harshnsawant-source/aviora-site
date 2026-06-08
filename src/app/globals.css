@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
+/* Token names kept stable; values re-skinned red -> blue/violet to match the landing video. */
 @theme inline {
-  --color-bg: #08060a;
-  --color-ink: #f0e8e9;
-  --color-red: #ff2a3c;
-  --color-red-bright: #ff5566;
-  --color-amber: #fcee0a;
-  --color-cyan: #00e5ff;
-  --color-panel: rgba(22, 10, 13, 0.45);
-  --color-panel-border: rgba(255, 42, 60, 0.35);
+  --color-bg: #05060f;
+  --color-ink: #eef1ff;
+  --color-red: #7c5cff;        /* primary (now violet) */
+  --color-red-bright: #a78bff; /* bright violet */
+  --color-amber: #27d3ff;      /* passive accent (now blue) */
+  --color-cyan: #27d3ff;       /* data (blue) */
+  --color-panel: rgba(18, 22, 48, 0.42);
+  --color-panel-border: rgba(124, 92, 255, 0.30);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
   --font-body: var(--font-body);
@@ -31,8 +32,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display), system-ui, sans-se
   position: relative;
   background: var(--color-panel);
   border: 1px solid var(--color-panel-border);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 0 26px rgba(255, 42, 60, 0.12), inset 0 0 18px rgba(255, 42, 60, 0.04);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(124, 92, 255, 0.12), inset 0 0 18px rgba(39, 211, 255, 0.04);
   animation: hud-flicker 6s infinite;
 }
 .hud-panel::before, .hud-panel::after {
@@ -41,7 +42,10 @@ h1, h2, h3, .font-display { font-family: var(--font-display), system-ui, sans-se
 .hud-panel::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
 .hud-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
 
-.text-glow { text-shadow: 0 0 10px rgba(255,42,60,.9), 0 0 26px rgba(255,42,60,.6), 0 0 60px rgba(255,42,60,.35); }
+.text-glow { text-shadow: 0 0 12px rgba(39,211,255,.7), 0 0 30px rgba(124,92,255,.5), 0 0 70px rgba(124,92,255,.3); }
+
+/* Glow-on-black frames: screen blend drops the black, keeps the light */
+.blend-screen { mix-blend-mode: screen; }
 
 /* Holographic flicker — panels subtly fluctuate opacity (disabled under reduced-motion below) */
 @keyframes hud-flicker { 0%, 97%, 100% { opacity: 1; } 98% { opacity: .93; } 99% { opacity: .97; } }

@@ -16,7 +16,7 @@ export function MatrixRain({ side = "left", width = 120 }: { side?: "left" | "ri
     let raf = 0;
     const draw = () => {
       ctx.fillStyle = "rgba(8,6,10,0.08)"; ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.fillStyle = "rgba(255,85,102,0.55)"; ctx.font = "11px monospace";
+      ctx.fillStyle = "rgba(39,211,255,0.5)"; ctx.font = "11px monospace";
       drops.forEach((y, i) => {
         ctx.fillText(Math.random() > 0.5 ? "1" : "0", i * 12, y);
         drops[i] = y > cv.height ? 0 : y + 1.1;

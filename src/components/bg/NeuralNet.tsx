@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
 type Node = { x: number; y: number };
-export function NeuralNet({ className = "", nodeColor = "rgba(255,42,60,0.6)", count = 14 }: { className?: string; nodeColor?: string; count?: number }) {
+export function NeuralNet({ className = "", nodeColor = "rgba(124,92,255,0.65)", count = 14 }: { className?: string; nodeColor?: string; count?: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
 
